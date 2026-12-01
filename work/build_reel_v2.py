@@ -80,8 +80,11 @@ def panel(label, caption, prog):
         # end card
         d.rectangle((60, 1180, 150, 1188), fill=RED)
         text_line(d, (60, 1215), "삼성모터스정비공장", font(FB, 92), (255, 255, 255))
-        text_line(d, (62, 1345), END["line"], font(FM, 44), (215, 215, 215))
-        text_line(d, (62, 1425), END["phone"], font(FBOLD, 56), (255, 255, 255))
+        y = 1340
+        for ln in END.get("lines") or [END.get("line", "")]:
+            text_line(d, (62, y), ln, font(FM, 42), (215, 215, 215))
+            y += 60
+        text_line(d, (62, y + 14), END["phone"], font(FBOLD, 56), (255, 255, 255))
         return L
     y = 1215
     text_line(d, (60, y), label, font(FBOLD, 40), RED)

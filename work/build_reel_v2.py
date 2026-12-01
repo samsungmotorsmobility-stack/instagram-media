@@ -158,9 +158,6 @@ def main():
     nf = int(total * FPS)
     for k in range(nf):
         fr = at(k / FPS)
-        # fade in/out
-        if k < 6:
-            fr = Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), fr, k / 6)
         p.stdin.write(fr.tobytes())
     p.stdin.close()
     p.wait()
